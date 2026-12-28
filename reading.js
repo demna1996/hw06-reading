@@ -1,36 +1,39 @@
-// reading.js - კითხვის ერთი კვირა
+// reading.js - a week of reading
+
 let sum = 0;
 let bigDays = 0;
-let bigSum = 0;
+let readingDays = 0;
 
 for (let day = 1; day <= 7; day++) {
   const pages = 10 + day;
-  sum += pages; 
 
   if (day === 4) {
-    console.log("დღე 4: დასვენების დღე");
+    console.log("Day 4: rest day");
     continue;
-    console.log(day);
   }
+
+  sum += pages;
+  readingDays++;
 
   if (pages > 13) {
     bigDays++;
-    bigSum += pages;
   }
+
+  console.log(`Day ${day}: ${pages} pages`);
 }
 
-console.log(`კვირის ჯამი: ${sum} გვერდი`);
-console.log(`13-ზე მეტი გვერდის დღეები: ${bigDays}`);
-console.log(`საშუალო: ${bigSum / bigDays} გვერდი`);
- 
-const bookPages = 200;
-const perDay = 15;
-let read = 0;
+const average = sum / readingDays;
+
+console.log("Total pages:", sum);
+console.log("Days with more than 13 pages:", bigDays);
+console.log("Average pages:", average);
+
+let bookPages = 0;
 let bookDays = 0;
 
-while (read < bookPages) {
-  read += perDay;
+while (bookPages < 200) {
+  bookPages += 15;
   bookDays++;
 }
 
-console.log(`200-გვერდიანი წიგნი დამთავრდება ${bookDays} დღეში`);
+console.log("Book finished in", bookDays, "days");
